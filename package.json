@@ -1,0 +1,35 @@
+{
+  "name": "hyakumeiten-map",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "A web app that shows the Tabelog Hyakumeiten restaurants on a map (Google Maps and MapLibre versions)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:google-map": "npm run dev -w @hyakumeiten-map/google-map",
+    "dev:maplibre": "npm run dev -w @hyakumeiten-map/maplibre",
+    "build": "npm run typecheck && npm run build --workspaces --if-present",
+    "build:google-map": "npm run typecheck && npm run build -w @hyakumeiten-map/google-map",
+    "build:maplibre": "npm run typecheck && npm run build -w @hyakumeiten-map/maplibre",
+    "preview:google-map": "npm run build:google-map && npm run preview -w @hyakumeiten-map/google-map",
+    "preview:maplibre": "npm run build:maplibre && npm run preview -w @hyakumeiten-map/maplibre",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@hyakumeiten-map/typescript-config": "*",
+    "@types/node": "^25.9.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

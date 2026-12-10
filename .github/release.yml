@@ -1,0 +1,14 @@
+# Categories for the release notes that GitHub generates from merged pull requests.
+# A pull request goes into the first category whose labels match
+changelog:
+  categories:
+    - title: Features
+      labels: [enhancement]
+    - title: Bug fixes
+      labels: [bug]
+    - title: Documentation
+      labels: [documentation]
+    - title: Dependencies
+      labels: [dependencies]
+    - title: Other changes
+      labels: ["*"]

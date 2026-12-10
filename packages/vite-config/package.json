@@ -1,0 +1,23 @@
+{
+  "name": "@hyakumeiten-map/vite-config",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Vite config shared by the apps",
+  "license": "MIT",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "dependencies": {
+    "@hyakumeiten-map/data": "*",
+    "@hyakumeiten-map/ui": "*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.1"
+  },
+  "peerDependencies": {
+    "vite": "^8.4.1"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@hyakumeiten-map/google-map",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The Google Maps version of the map. Needs VITE_GOOGLE_MAPS_API_KEY at build time",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@deck.gl/google-maps": "~9.4.2",
+    "@googlemaps/js-api-loader": "^2.1.3",
+    "@hyakumeiten-map/ui": "*"
+  },
+  "devDependencies": {
+    "@hyakumeiten-map/typescript-config": "*",
+    "@hyakumeiten-map/vite-config": "*",
+    "@types/google.maps": "^3.67.1",
+    "vite": "^8.4.1"
+  }
+}

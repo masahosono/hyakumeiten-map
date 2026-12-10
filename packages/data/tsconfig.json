@@ -1,0 +1,5 @@
+{
+  // The Vite plugin runs in Node.js; the types (types.ts, client.d.ts) are also used by the browser code
+  "extends": "@hyakumeiten-map/typescript-config/node.json",
+  "include": ["src"]
+}

@@ -1,0 +1,5 @@
+{
+  // Node.js runs this package directly from vite.config.ts
+  "extends": "@hyakumeiten-map/typescript-config/node.json",
+  "include": ["index.ts", "sitePages.ts"]
+}

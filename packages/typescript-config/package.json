@@ -1,0 +1,7 @@
+{
+  "name": "@hyakumeiten-map/typescript-config",
+  "version": "0.0.1",
+  "private": true,
+  "description": "TypeScript configs shared by the packages and apps. base.json: browser code. node.json: build configs; Node.js runs the shared packages' TypeScript directly (type stripping), so it allows only erasable syntax and explicit type-only imports",
+  "license": "MIT"
+}

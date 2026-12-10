@@ -1,0 +1,24 @@
+{
+  "name": "@hyakumeiten-map/maplibre",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "The MapLibre version of the map (OpenFreeMap tiles). Needs no API key",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
+  },
+  "dependencies": {
+    "@deck.gl/mapbox": "~9.4.2",
+    "@hyakumeiten-map/ui": "*",
+    "maplibre-gl": "^5.24.1"
+  },
+  "devDependencies": {
+    "@hyakumeiten-map/typescript-config": "*",
+    "@hyakumeiten-map/vite-config": "*",
+    "vite": "^8.4.1"
+  }
+}
