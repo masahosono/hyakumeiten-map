@@ -11,6 +11,11 @@ export type Messages = {
   shortTitle: string
   /** Description of the site for search results and link previews (meta description, og:description) */
   description: string
+  /** The page shown for a URL that doesn't exist (404.html, written at build time) */
+  notFoundTitle: string
+  notFoundMessage: string
+  /** Link from the 404 page to the map (the top page of the language) */
+  notFoundLink: string
   loading: string
   dataLoadFailed: (status: number) => string
   mapLoadFailed: string

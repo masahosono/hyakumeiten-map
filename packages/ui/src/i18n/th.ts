@@ -5,6 +5,9 @@ export const th: Messages = {
   shortTitle: 'Hyakumeiten',
   description:
     'แผนที่ไม่เป็นทางการของร้าน Hyakumeiten (100 ร้านเด่น) ของ Tabelog ประมาณ 10,000 ร้านทั่วญี่ปุ่น กรองตามประเภท ภูมิภาค และปี และค้นหาร้านใกล้ตำแหน่งของคุณได้ทันที',
+  notFoundTitle: 'ไม่พบหน้านี้',
+  notFoundMessage: 'ไม่พบหน้าที่คุณต้องการ โปรดตรวจสอบว่า URL ถูกต้อง',
+  notFoundLink: 'กลับไปที่แผนที่',
   loading: 'กำลังโหลดข้อมูล…',
   dataLoadFailed: (status) => `โหลดข้อมูลไม่สำเร็จ (HTTP ${status})`,
   mapLoadFailed: 'โหลดแผนที่ไม่สำเร็จ โปรดโหลดหน้านี้ใหม่ภายหลัง',

@@ -5,6 +5,9 @@ export const ko: Messages = {
   shortTitle: '백명점 맵',
   description:
     '타베로그 백명점(약 1만 곳)을 지도에서 찾을 수 있는 비공식 맵. 장르·지역·연도로 좁혀 보고, 내 위치 근처의 백명점도 바로 찾을 수 있습니다.',
+  notFoundTitle: '페이지를 찾을 수 없습니다',
+  notFoundMessage: '찾으시는 페이지가 없습니다. URL이 올바른지 확인해 주세요.',
+  notFoundLink: '지도로 돌아가기',
   loading: '데이터를 불러오는 중…',
   dataLoadFailed: (status) => `데이터를 불러오지 못했습니다 (HTTP ${status})`,
   mapLoadFailed: '지도를 불러오지 못했습니다. 잠시 후 페이지를 다시 불러와 주세요.',

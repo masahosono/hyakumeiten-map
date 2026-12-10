@@ -75,7 +75,7 @@ Run the build at the repository root, not in the app's directory: the apps depen
 
 The Google Maps version stops the build if `VITE_GOOGLE_MAPS_API_KEY` is not set, so a site that can't show the map is never published.
 
-Set `VITE_SITE_URL` to the origin of the published site (e.g. `https://example.com`, without a path; for a subdirectory, use Vite's `base`). The build then adds what needs absolute URLs: the canonical URL and the links between languages (`hreflang`) in each page, the link preview image and URL (`og:image`, `og:url`), and `sitemap.xml`. Without it, the site works the same, but link previews show no image. Every page also gets a description, Open Graph and Twitter tags, and a web app manifest in its language (so the site can be installed to the home screen), and the build writes `robots.txt`.
+Set `VITE_SITE_URL` to the origin of the published site (e.g. `https://example.com`, without a path; for a subdirectory, use Vite's `base`). The build then adds what needs absolute URLs: the canonical URL and the links between languages (`hreflang`) in each page, the link preview image and URL (`og:image`, `og:url`), and `sitemap.xml`. Without it, the site works the same, but link previews show no image. Every page also gets a description, Open Graph and Twitter tags, and a web app manifest in its language (so the site can be installed to the home screen), and the build writes `robots.txt` and `404.html` (one per language) so that URLs that don't exist get the 404 status. At such a URL the app shows that the page doesn't exist instead of the map, on any hosting service.
 
 ### About the API key (Google Maps version)
 

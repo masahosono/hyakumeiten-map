@@ -5,6 +5,9 @@ export const ja: Messages = {
   shortTitle: '百名店マップ',
   description:
     '食べログ百名店（約1万店）を地図で探せる非公式マップ。ジャンル・地域・年度で絞り込めて、現在地の近くの百名店もすぐに見つかります。',
+  notFoundTitle: 'ページが見つかりません',
+  notFoundMessage: 'お探しのページは見つかりませんでした。URL が正しいか確かめてください。',
+  notFoundLink: '地図に戻る',
   loading: 'データを読み込んでいます…',
   dataLoadFailed: (status) => `データの読み込みに失敗しました (HTTP ${status})`,
   mapLoadFailed: '地図を読み込めませんでした。時間をおいてページを読み込み直してください。',
