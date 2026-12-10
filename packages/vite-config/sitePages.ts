@@ -9,7 +9,12 @@ type SiteLocale = {
   path: string
   html: string
   og: string
-  messages: { title: string; shortTitle: string; description: string }
+  messages: {
+    title: string
+    shortTitle: string
+    description: string
+    notFoundTitle: string
+  }
 }
 
 /** Color of the browser UI and of the installed app's title bar and splash screen (the app's white panels) */
@@ -48,6 +53,9 @@ function dir(l: SiteLocale): string {
  *   Japanese is index.html itself (the top page). The app takes its language from the path
  * - <path>/manifest.webmanifest: the web app manifest in the language. Every language is the same app (same id and
  *   scope); start_url opens the page of the language it was installed from
+ * - <path>/404.html: a copy of index.html for URLs that don't exist (noindex), where the app shows that the page
+ *   doesn't exist. Static hosting services serve it with the 404 status (Cloudflare Pages takes the nearest one up the
+ *   path, e.g. /en/404.html for /en/missing); without it, some of them serve the top page for every unknown path
  * - robots.txt, and sitemap.xml with every language's page (with a site URL)
  *
  * Absolute URLs (canonical, hreflang, og:url, og:image, sitemap) need the site's origin: set VITE_SITE_URL
@@ -97,6 +105,15 @@ export function sitePagesPlugin(): Plugin {
     let out = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${l.html}">`)
     out = replaceOnce(out, /<title>[^<]*<\/title>/, `<title>${escapeHtml(l.messages.title)}</title>`)
     return replaceOnce(out, /\s*<\/head>/, `\n${headTags(l, locales)}  </head>`)
+  }
+
+  /** index.html for URLs that don't exist: the app shows that the page doesn't exist (see pageExists in i18n) */
+  function notFoundPage(html: string, l: SiteLocale): string {
+    const { title, notFoundTitle } = l.messages
+    let out = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${l.html}">`)
+    out = replaceOnce(out, /<title>[^<]*<\/title>/, `<title>${escapeHtml(`${notFoundTitle} | ${title}`)}</title>`)
+    const tags = [`<meta name="robots" content="noindex" />`, `<meta name="theme-color" content="${THEME_COLOR}" />`]
+    return replaceOnce(out, /\s*<\/head>/, `\n${tags.map((tag) => `    ${tag}\n`).join('')}  </head>`)
   }
 
   function manifest(l: SiteLocale): string {
@@ -189,6 +206,7 @@ ${urls.join('')}</urlset>
             index.source = page(source, l, locales)
           }
           this.emitFile({ type: 'asset', fileName: `${dir(l)}manifest.webmanifest`, source: manifest(l) })
+          this.emitFile({ type: 'asset', fileName: `${dir(l)}404.html`, source: notFoundPage(source, l) })
         }
         const robots = origin
           ? `User-agent: *\nAllow: /\n\nSitemap: ${absolute(`${base}sitemap.xml`)}\n`

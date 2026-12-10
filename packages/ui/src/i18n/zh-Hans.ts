@@ -5,6 +5,9 @@ export const zhHans: Messages = {
   shortTitle: '百名店地图',
   description:
     '在地图上查找 Tabelog（食べログ）百名店（约 1 万家）的非官方地图。可按类别、地区和年度筛选，也能快速找到你附近的百名店。',
+  notFoundTitle: '找不到页面',
+  notFoundMessage: '你要找的页面不存在。请确认网址是否正确。',
+  notFoundLink: '返回地图',
   loading: '正在加载数据…',
   dataLoadFailed: (status) => `无法加载数据 (HTTP ${status})`,
   mapLoadFailed: '无法加载地图。请稍后重新加载页面。',

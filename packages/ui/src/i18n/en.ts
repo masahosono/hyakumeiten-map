@@ -5,6 +5,9 @@ export const en: Messages = {
   shortTitle: 'Hyakumeiten',
   description:
     "An unofficial map of Tabelog's Hyakumeiten (Top 100 Restaurants): about 10,000 restaurants across Japan. Filter by genre, region, and year, and find the ones near you.",
+  notFoundTitle: 'Page not found',
+  notFoundMessage: "The page you were looking for doesn't exist. Check that the URL is correct.",
+  notFoundLink: 'Back to the map',
   loading: 'Loading data…',
   dataLoadFailed: (status) => `Failed to load the data (HTTP ${status})`,
   mapLoadFailed: "Couldn't load the map. Please reload the page later.",
