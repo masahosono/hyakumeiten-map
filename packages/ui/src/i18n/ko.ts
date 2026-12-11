@@ -122,6 +122,7 @@ export const ko: Messages = {
   regions: {
     '': '전국',
     HOKKAIDO: '홋카이도',
+    SAITAMA: '사이타마',
     KANAGAWA: '가나가와',
     AICHI: '아이치',
     OSAKA: '오사카',

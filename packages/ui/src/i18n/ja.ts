@@ -85,6 +85,7 @@ export const ja: Messages = {
   regions: {
     '': '全国',
     HOKKAIDO: '北海道',
+    SAITAMA: '埼玉',
     KANAGAWA: '神奈川',
     AICHI: '愛知',
     OSAKA: '大阪',

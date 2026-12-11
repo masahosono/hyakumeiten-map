@@ -122,6 +122,7 @@ export const th: Messages = {
   regions: {
     '': 'ทั่วประเทศ',
     HOKKAIDO: 'ฮอกไกโด',
+    SAITAMA: 'ไซตามะ',
     KANAGAWA: 'คานากาวะ',
     AICHI: 'ไอจิ',
     OSAKA: 'โอซากะ',
