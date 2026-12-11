@@ -123,6 +123,7 @@ export const en: Messages = {
   regions: {
     '': 'All Japan',
     HOKKAIDO: 'Hokkaido',
+    SAITAMA: 'Saitama',
     KANAGAWA: 'Kanagawa',
     AICHI: 'Aichi',
     OSAKA: 'Osaka',

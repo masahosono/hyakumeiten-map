@@ -39,6 +39,7 @@
   {"key": "ramen_hokkaido", "category": "ramen", "region": "HOKKAIDO", "current": true},
   {"key": "ramen_kanagawa", "category": "ramen", "region": "KANAGAWA", "current": true},
   {"key": "ramen_osaka", "category": "ramen", "region": "OSAKA", "current": true},
+  {"key": "ramen_saitama", "category": "ramen", "region": "SAITAMA", "current": true},
   {"key": "ramen_tokyo", "category": "ramen", "region": "TOKYO", "current": true},
   {"key": "ramen_west", "category": "ramen", "region": "WEST", "current": true},
   {"key": "shokudo", "category": "shokudo", "region": "", "current": true},

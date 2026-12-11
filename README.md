@@ -13,7 +13,7 @@ A web app that shows restaurants selected for Tabelog's annual "[Hyakumeiten](ht
 - Shows about 10,000 restaurants selected as Hyakumeiten from 2017 to 2026 on the map. Every location gets an emoji pin for its genre (🍜 for ramen)
 - Filter by:
   - Genre (35 categories) and region (TOKYO, EAST, WEST, etc.)
-  - Year, or "latest Hyakumeiten of each genre only". The latest year differs by genre (e.g. 2025 for ramen, 2022 for bars)
+  - Year, or "latest Hyakumeiten of each genre only". The latest year differs by genre (e.g. 2026 for ramen, 2022 for bars)
   - Search by restaurant name, address, or station
 - On wide screens, a panel on the left lists the Hyakumeiten in the part of the map that is shown, nearest to its center first (matching the filters and the search). Choosing one in the list or on the map shows its details in the panel. The panel can be folded away. On narrow screens, choosing a pin shows the details at the bottom of the screen
 - Select a pin to see the restaurant's details
@@ -141,28 +141,28 @@ The display language is set by the path: Japanese at `/`, and `/en/`, `/ko/`, `/
 The data was collected from Tabelog's public pages (the Hyakumeiten page for each genre and year, and each restaurant's page).
 
 - **Collected on**
-  - Hyakumeiten lists: 2026-11-26
-  - Restaurant details: 2026-11-27
+  - Hyakumeiten lists: 2026-11-26 (ramen 2026: 2026-12-11)
+  - Restaurant details: 2026-11-27 (restaurants first selected in ramen 2026: 2026-12-11)
 - **Years**: 2017–2026
 - **Genres**
-  - 71 current genres (e.g. Ramen TOKYO, Sushi WEST)
+  - 72 current genres (e.g. Ramen TOKYO, Sushi WEST)
   - 7 legacy genres from before the split by region (bread, curry, soba, sweets, udon, yakiniku, yakitori)
-- **Restaurants (unique)**: 10,530
-  - Selected in the latest year of a current genre: 7,097
-  - Selected only in past years: 3,433
+- **Restaurants (unique)**: 10,648
+  - Selected in the latest year of a current genre: 7,197
+  - Selected only in past years: 3,451
 
 Entries per year (restaurant × genre × year):
 
 | Year    | 2017  | 2018  | 2019  | 2020  | 2021  | 2022  | 2023  | 2024  | 2025  | 2026  |
 | ------- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| Entries | 1,098 | 1,697 | 1,996 | 1,705 | 2,798 | 2,999 | 3,700 | 3,697 | 3,999 | 3,299 |
+| Entries | 1,098 | 1,697 | 1,996 | 1,705 | 2,798 | 2,999 | 3,700 | 3,697 | 3,999 | 4,099 |
 
 The latest year differs by genre.
 
 | Latest year | Genres | Examples    |
 | ----------- | ------ | ----------- |
-| 2026        | 33     | —           |
-| 2025        | 33     | —           |
+| 2026        | 41     | —           |
+| 2025        | 26     | —           |
 | 2024        | 4      | Gyoza, udon |
 | 2022        | 1      | Bar         |
 
@@ -173,9 +173,9 @@ The source data lives in `packages/data/data/`, split into units that are easy f
 | File                                               | Description                                                                                                                                                                                  |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/data/data/categories.json`               | Genres (35). Key and display name (e.g. `ramen` → ラーメン)                                                                                                                                  |
-| `packages/data/data/genres.json`                   | Hyakumeiten award categories (78). Genre × region (e.g. `ramen_tokyo` → ラーメン・TOKYO) and whether the category is current (`false` for legacy categories from before the split by region) |
-| `packages/data/data/restaurants.json`              | Restaurants (10,530). Restaurant ID, name, latitude/longitude, address, area, cuisine, and Tabelog URL. One restaurant per line                                                              |
-| `packages/data/data/awards/<category>/<year>.json` | Hyakumeiten lists (270). An array of the IDs of restaurants selected that year (e.g. `awards/ramen_tokyo/2025.json`)                                                                         |
+| `packages/data/data/genres.json`                   | Hyakumeiten award categories (79). Genre × region (e.g. `ramen_tokyo` → ラーメン・TOKYO) and whether the category is current (`false` for legacy categories from before the split by region) |
+| `packages/data/data/restaurants.json`              | Restaurants (10,648). Restaurant ID, name, latitude/longitude, address, area, cuisine, and Tabelog URL. One restaurant per line                                                              |
+| `packages/data/data/awards/<category>/<year>.json` | Hyakumeiten lists (278). An array of the IDs of restaurants selected that year (e.g. `awards/ramen_tokyo/2025.json`)                                                                         |
 | `packages/data/data/i18n/<locale>.json`            | Restaurant names and cuisines as displayed on Tabelog's page in each language (`en`, `ko`, `zh-Hans`, `zh-Hant`, `th`). One restaurant per line                                              |
 | `packages/data/data/NOTICE.md`                     | Rights notice for the data: not covered by the MIT License, no commercial use                                                                                                                |
 

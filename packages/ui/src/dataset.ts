@@ -5,7 +5,7 @@ import { categoryLabel, locale, regionLabel, t } from './i18n'
 import type { Bounds } from './map/baseMap'
 
 /** Display order of regions (Genre.region). "" is nationwide */
-const REGION_ORDER = ['', 'TOKYO', 'EAST', 'WEST', 'HOKKAIDO', 'KANAGAWA', 'AICHI', 'OSAKA', 'KAGAWA']
+const REGION_ORDER = ['', 'TOKYO', 'EAST', 'WEST', 'HOKKAIDO', 'SAITAMA', 'KANAGAWA', 'AICHI', 'OSAKA', 'KAGAWA']
 
 export async function loadDataset(): Promise<Dataset> {
   // Load the single JSON that the data package's Vite plugin builds from the source data in @hyakumeiten-map/data,

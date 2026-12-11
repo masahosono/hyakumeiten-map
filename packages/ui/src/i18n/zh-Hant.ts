@@ -120,6 +120,7 @@ export const zhHant: Messages = {
   regions: {
     '': '全國',
     HOKKAIDO: '北海道',
+    SAITAMA: '埼玉',
     KANAGAWA: '神奈川',
     AICHI: '愛知',
     OSAKA: '大阪',
