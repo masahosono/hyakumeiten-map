@@ -1,7 +1,7 @@
 import type { Messages } from './messages'
 
 export const zhHant: Messages = {
-  title: 'Tabelog 百名店地圖',
+  title: '日本百名店地圖',
   shortTitle: '百名店地圖',
   description:
     '在地圖上查找 Tabelog（食べログ）百名店（約 1 萬家）的非官方地圖。可依類別、地區和年度篩選，也能快速找到你附近的百名店。',

@@ -1,7 +1,7 @@
 import type { Messages } from './messages'
 
 export const en: Messages = {
-  title: 'Tabelog Hyakumeiten Map',
+  title: "Hyakumeiten Map: Japan's Top 100 Restaurants",
   shortTitle: 'Hyakumeiten',
   description:
     "An unofficial map of Tabelog's Hyakumeiten (Top 100 Restaurants): about 10,000 restaurants across Japan. Filter by genre, region, and year, and find the ones near you.",

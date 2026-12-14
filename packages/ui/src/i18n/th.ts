@@ -1,7 +1,7 @@
 import type { Messages } from './messages'
 
 export const th: Messages = {
-  title: 'แผนที่ Tabelog Hyakumeiten',
+  title: 'แผนที่ 100 ร้านเด่นในญี่ปุ่น (Hyakumeiten)',
   shortTitle: 'Hyakumeiten',
   description:
     'แผนที่ไม่เป็นทางการของร้าน Hyakumeiten (100 ร้านเด่น) ของ Tabelog ประมาณ 10,000 ร้านทั่วญี่ปุ่น กรองตามประเภท ภูมิภาค และปี และค้นหาร้านใกล้ตำแหน่งของคุณได้ทันที',
