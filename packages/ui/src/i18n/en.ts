@@ -8,7 +8,6 @@ export const en: Messages = {
   notFoundTitle: 'Page not found',
   notFoundMessage: "The page you were looking for doesn't exist. Check that the URL is correct.",
   notFoundLink: 'Back to the map',
-  loading: 'Loading data…',
   dataLoadFailed: (status) => `Failed to load the data (HTTP ${status})`,
   mapLoadFailed: "Couldn't load the map. Please reload the page later.",
   googleMapLoadFailed: "Couldn't load Google Maps. Check the API key settings.",

@@ -8,7 +8,6 @@ export const zhHans: Messages = {
   notFoundTitle: '找不到页面',
   notFoundMessage: '你要找的页面不存在。请确认网址是否正确。',
   notFoundLink: '返回地图',
-  loading: '正在加载数据…',
   dataLoadFailed: (status) => `无法加载数据 (HTTP ${status})`,
   mapLoadFailed: '无法加载地图。请稍后重新加载页面。',
   googleMapLoadFailed: '无法加载 Google 地图。请检查 API 密钥的设置。',

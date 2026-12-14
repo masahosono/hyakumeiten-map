@@ -8,7 +8,6 @@ export const th: Messages = {
   notFoundTitle: 'ไม่พบหน้านี้',
   notFoundMessage: 'ไม่พบหน้าที่คุณต้องการ โปรดตรวจสอบว่า URL ถูกต้อง',
   notFoundLink: 'กลับไปที่แผนที่',
-  loading: 'กำลังโหลดข้อมูล…',
   dataLoadFailed: (status) => `โหลดข้อมูลไม่สำเร็จ (HTTP ${status})`,
   mapLoadFailed: 'โหลดแผนที่ไม่สำเร็จ โปรดโหลดหน้านี้ใหม่ภายหลัง',
   googleMapLoadFailed: 'โหลด Google Maps ไม่สำเร็จ โปรดตรวจสอบการตั้งค่า API key',

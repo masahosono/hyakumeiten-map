@@ -8,7 +8,6 @@ export const ja: Messages = {
   notFoundTitle: 'ページが見つかりません',
   notFoundMessage: 'お探しのページは見つかりませんでした。URL が正しいか確かめてください。',
   notFoundLink: '地図に戻る',
-  loading: 'データを読み込んでいます…',
   dataLoadFailed: (status) => `データの読み込みに失敗しました (HTTP ${status})`,
   mapLoadFailed: '地図を読み込めませんでした。時間をおいてページを読み込み直してください。',
   googleMapLoadFailed: 'Google マップを読み込めませんでした。API キーの設定を確認してください。',

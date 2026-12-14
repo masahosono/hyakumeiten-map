@@ -8,7 +8,6 @@ export const ko: Messages = {
   notFoundTitle: '페이지를 찾을 수 없습니다',
   notFoundMessage: '찾으시는 페이지가 없습니다. URL이 올바른지 확인해 주세요.',
   notFoundLink: '지도로 돌아가기',
-  loading: '데이터를 불러오는 중…',
   dataLoadFailed: (status) => `데이터를 불러오지 못했습니다 (HTTP ${status})`,
   mapLoadFailed: '지도를 불러오지 못했습니다. 잠시 후 페이지를 다시 불러와 주세요.',
   googleMapLoadFailed: 'Google 지도를 불러오지 못했습니다. API 키 설정을 확인해 주세요.',
