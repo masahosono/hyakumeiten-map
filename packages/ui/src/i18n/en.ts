@@ -21,9 +21,12 @@ export const en: Messages = {
   close: 'Close',
   aboutSource: "This map shows restaurants selected for Tabelog's Hyakumeiten (Top 100 Restaurants) awards ({link}).",
   aboutData:
-    'Addresses and other details are from Tabelog at the time the data was collected. Check Tabelog for current information such as whether a restaurant is open and its hours.',
+    'Addresses and other details are from Tabelog at the time the data was collected. Check Tabelog or Google Maps for current information such as whether a restaurant is open and its hours.',
   aboutNames:
     "Restaurant names and cuisines are shown as on Tabelog's English pages, with the Japanese name. Addresses and areas are shown in Japanese, as on Tabelog.",
+  aboutLocation:
+    'Press the location button to show where you are on the map. Your location is used only for this and is never saved.',
+  aboutRepository: 'The source code is available on {link}.',
   aboutUnofficial: 'This is an unofficial map and is not affiliated with Tabelog (Kakaku.com, Inc.).',
 
   searchPlaceholder: 'Search name, address, or station',

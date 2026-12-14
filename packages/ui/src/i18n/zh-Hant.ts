@@ -20,8 +20,10 @@ export const zhHant: Messages = {
   about: '關於本地圖',
   close: '關閉',
   aboutSource: '本地圖顯示入選 Tabelog（食べログ）「百名店」（{link}）的餐廳。',
-  aboutData: '地址等資訊為資料收集時 Tabelog 上的內容。營業狀況、營業時間等最新資訊請至 Tabelog 確認。',
+  aboutData: '地址等資訊為資料收集時 Tabelog 上的內容。營業狀況、營業時間等最新資訊請至 Tabelog 或 Google 地圖確認。',
   aboutNames: '店名和類別採用 Tabelog 繁體中文頁面的寫法，並同時顯示日文店名。地址和區域與 Tabelog 一樣以日文顯示。',
+  aboutLocation: '按下定位按鈕，即可在地圖上顯示目前位置。目前位置僅用於顯示，不會被儲存。',
+  aboutRepository: '原始碼已在 {link} 上公開。',
   aboutUnofficial: '本地圖為非官方地圖，與 Tabelog（Kakaku.com, Inc.）無關。',
 
   searchPlaceholder: '搜尋店名、地址、車站',
