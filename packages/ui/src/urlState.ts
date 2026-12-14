@@ -14,7 +14,7 @@ import { allRegions, initialFilters } from './dataset'
  *   year    Years (comma-separated). Default: all
  *   latest  0 = turn off "最新の百名店のみ" (latest lists only). Default: on
  *   shop    ID of the selected shop
- *   ll, z   Map center (lat,lng) and zoom (Google Maps zoom levels, also in the MapLibre app). Default: all of Japan
+ *   ll, z   Map center (lat,lng) and zoom (Google Maps zoom levels, also in the MapLibre app). Default: central Tokyo (Imperial Palace)
  */
 
 export type MapView = { lat: number; lng: number; zoom: number }

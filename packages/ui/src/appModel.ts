@@ -60,7 +60,7 @@ export function createAppModel(data: Dataset) {
     matchedShops(filters).filter((s) => s.lat != null && s.lng != null),
   )
 
-  // Initial map position: from the URL; or the given shop if only a shop is given; or all of Japan
+  // Initial map position: from the URL; or the given shop if only a shop is given; or central Tokyo
   const initialShop = initial.shopId ? shopById.get(initial.shopId) : undefined
   const initialView: MapView =
     initial.view ??
