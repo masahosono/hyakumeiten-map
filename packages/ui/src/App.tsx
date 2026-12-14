@@ -45,10 +45,13 @@ function loadDatasetOnce(): Promise<LoadResult> {
   return datasetPromise
 }
 
-/** The whole screen: the map (given by the app), filters, shop details, and the URL state */
+/**
+ * The whole screen: the map (given by the app), filters, shop details, and the URL state.
+ * Nothing is shown while the data loads: it usually takes only a moment
+ */
 export default function App(props: Props) {
   return (
-    <Suspense fallback={<CenterMessage>{t.loading}</CenterMessage>}>
+    <Suspense fallback={null}>
       <LoadedApp {...props} />
     </Suspense>
   )

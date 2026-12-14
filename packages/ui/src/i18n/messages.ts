@@ -16,7 +16,6 @@ export type Messages = {
   notFoundMessage: string
   /** Link from the 404 page to the map (the top page of the language) */
   notFoundLink: string
-  loading: string
   dataLoadFailed: (status: number) => string
   mapLoadFailed: string
   googleMapLoadFailed: string

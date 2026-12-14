@@ -8,7 +8,6 @@ export const zhHant: Messages = {
   notFoundTitle: '找不到頁面',
   notFoundMessage: '你要找的頁面不存在。請確認網址是否正確。',
   notFoundLink: '返回地圖',
-  loading: '正在載入資料…',
   dataLoadFailed: (status) => `無法載入資料 (HTTP ${status})`,
   mapLoadFailed: '無法載入地圖。請稍後重新載入頁面。',
   googleMapLoadFailed: '無法載入 Google 地圖。請檢查 API 金鑰的設定。',
