@@ -53,7 +53,7 @@ export const th: Messages = {
   area: 'พื้นที่',
   notOnMap: 'ไม่แสดงบนแผนที่ เนื่องจาก Tabelog ไม่ได้เปิดเผยที่อยู่ของร้านนี้',
   viewOnTabelog: 'ดูบน Tabelog',
-  openInGoogleMaps: 'เปิดใน Google Maps',
+  openInGoogleMaps: 'เปิดใน Google\u00a0Maps',
   sidebarHide: 'ยุบแผง',
   sidebarShow: 'ขยายแผง',
   backToList: 'กลับไปที่รายการ',

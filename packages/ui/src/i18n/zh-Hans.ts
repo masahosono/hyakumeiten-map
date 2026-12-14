@@ -51,7 +51,7 @@ export const zhHans: Messages = {
   area: '区域',
   notOnMap: '由于 Tabelog 未公开地址，未在地图上显示。',
   viewOnTabelog: '在 Tabelog 查看',
-  openInGoogleMaps: '在 Google 地图中打开',
+  openInGoogleMaps: '在 Google\u00a0地图中打开',
   sidebarHide: '收起面板',
   sidebarShow: '展开面板',
   backToList: '返回列表',

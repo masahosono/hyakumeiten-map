@@ -135,7 +135,7 @@ export function ShopLinks({ shop }: { shop: Shop }) {
         href={tabelogUrl(shop.url)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-1 rounded-full bg-primary px-3 py-2 text-center text-[12.5px] font-extrabold text-white hover:bg-primary-hover"
+        className="flex flex-1 items-center justify-center rounded-full bg-primary px-3 py-2 text-center text-[12.5px] font-extrabold text-white hover:bg-primary-hover"
       >
         {t.viewOnTabelog}
       </a>
@@ -143,7 +143,7 @@ export function ShopLinks({ shop }: { shop: Shop }) {
         href={googleMapsUrl(shop)}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex-1 rounded-full border border-line px-3 py-2 text-center text-[12.5px] font-extrabold text-ink hover:bg-chip"
+        className="flex flex-1 items-center justify-center rounded-full border border-line px-3 py-2 text-center text-[12.5px] font-extrabold text-ink hover:bg-chip"
       >
         {t.openInGoogleMaps}
       </a>
