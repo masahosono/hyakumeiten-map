@@ -33,6 +33,10 @@ export type Messages = {
   aboutData: string
   /** How shop names and addresses are shown in this language. Empty for Japanese */
   aboutNames: string
+  /** How the current location from the my-location button is used */
+  aboutLocation: string
+  /** {link}: link to the GitHub repository */
+  aboutRepository: string
   aboutUnofficial: string
 
   searchPlaceholder: string
