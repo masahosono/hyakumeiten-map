@@ -1,7 +1,7 @@
 import type { Messages } from './messages'
 
 export const ja: Messages = {
-  title: '食べログ百名店マップ',
+  title: '百名店マップ',
   shortTitle: '百名店マップ',
   description:
     '食べログ百名店（約1万店）を地図で探せる非公式マップ。ジャンル・地域・年度で絞り込めて、現在地の近くの百名店もすぐに見つかります。',

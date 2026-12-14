@@ -1,7 +1,7 @@
 import type { Messages } from './messages'
 
 export const ko: Messages = {
-  title: '타베로그 백명점 맵',
+  title: '일본 백명점 맵',
   shortTitle: '백명점 맵',
   description:
     '타베로그 백명점(약 1만 곳)을 지도에서 찾을 수 있는 비공식 맵. 장르·지역·연도로 좁혀 보고, 내 위치 근처의 백명점도 바로 찾을 수 있습니다.',

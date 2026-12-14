@@ -50,6 +50,7 @@ function dir(l: SiteLocale): string {
  * The pages of the site, one per language, with what search engines, link previews and browsers read from them:
  * - <path>/index.html: a copy of index.html with the language's lang attribute, title, description, Open Graph
  *   and Twitter tags, the web app manifest, and (with a site URL) the canonical URL and the other languages (hreflang).
+ *   The top page also gets WebSite structured data (with a site URL), the site name in search results.
  *   Japanese is index.html itself (the top page). The app takes its language from the path
  * - <path>/manifest.webmanifest: the web app manifest in the language. Every language is the same app (same id and
  *   scope); start_url opens the page of the language it was installed from
@@ -58,7 +59,7 @@ function dir(l: SiteLocale): string {
  *   path, e.g. /en/404.html for /en/missing); without it, some of them serve the top page for every unknown path
  * - robots.txt, and sitemap.xml with every language's page (with a site URL)
  *
- * Absolute URLs (canonical, hreflang, og:url, og:image, sitemap) need the site's origin: set VITE_SITE_URL
+ * Absolute URLs (canonical, hreflang, og:url, og:image, structured data, sitemap) need the site's origin: set VITE_SITE_URL
  * (e.g. https://example.com) at build time. Without it they are left out, so the build works anywhere.
  * Every page is a real file, so any static hosting serves it without rewrite rules. The dev server serves index.html
  * for every path (SPA fallback), with the Japanese tags; the manifests are served by a middleware
@@ -97,8 +98,27 @@ export function sitePagesPlugin(): Plugin {
         `<meta property="og:image:height" content="${OG_IMAGE_SIZE.height}" />`,
         `<meta property="og:image:alt" content="${escapeHtml(title)}" />`,
       )
+      // The site name in Google's search results comes from WebSite structured data on the home page
+      // (without it, Google may show the name of the domain's owner, e.g. the hosting service).
+      // Site names are per domain, not per language, so only the top page (Japanese) has it
+      if (l === japanese) tags.push(websiteJsonLd(l, locales))
     }
     return tags.map((tag) => `    ${tag}\n`).join('')
+  }
+
+  /** WebSite structured data: the site name (the language's title), with the other languages' titles as alternates */
+  function websiteJsonLd(l: SiteLocale, locales: readonly SiteLocale[]): string {
+    const name = l.messages.title
+    const alternateName = [...new Set(locales.map((o) => o.messages.title))].filter((t) => t !== name)
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name,
+      alternateName,
+      url: absolute(pagePath(l)),
+    }
+    // "<" is escaped so that no string can close the script element
+    return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
   }
 
   function page(html: string, l: SiteLocale, locales: readonly SiteLocale[]): string {
@@ -168,7 +188,7 @@ ${urls.join('')}</urlset>
         origin = url.origin
       } else if (config.command === 'build') {
         config.logger.warn(
-          'VITE_SITE_URL is not set: canonical URLs, hreflang links, og:url, og:image, and sitemap.xml are left out',
+          'VITE_SITE_URL is not set: canonical URLs, hreflang links, og:url, og:image, structured data, and sitemap.xml are left out',
         )
       }
     },
