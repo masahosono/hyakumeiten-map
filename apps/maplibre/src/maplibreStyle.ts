@@ -2,10 +2,10 @@ import { locale } from '@hyakumeiten-map/ui'
 import type { ExpressionSpecification, LayerSpecification, StyleSpecification } from 'maplibre-gl'
 
 /**
- * Base map style. OpenFreeMap serves OpenStreetMap vector tiles for free, without an API key
- * or usage limits (https://openfreemap.org/). Its look is adjusted by customizeStyle() below
+ * Base map style: OpenFreeMap's bright, for its vivid greens. OpenFreeMap serves OpenStreetMap vector tiles for free,
+ * without an API key or usage limits (https://openfreemap.org/). Its look is adjusted by customizeStyle() below
  */
-export const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty'
+export const STYLE_URL = 'https://tiles.openfreemap.org/styles/bright'
 
 /** Map label: the name in the page's language if OpenStreetMap has one, else the local name */
 const LABEL: ExpressionSpecification = [
@@ -14,19 +14,15 @@ const LABEL: ExpressionSpecification = [
   ['get', 'name'],
 ]
 
-/** Colors of the base map: a light, familiar street-map palette that keeps the emoji pins readable */
+/**
+ * Colors that replace bright's: neutral grays for the land, built-up areas, and buildings (bright's are beige and pink),
+ * and roads that stay quiet except for the major ones. Greens and water keep bright's colors
+ */
 const COLORS = {
   land: '#f3f3f1',
   residential: '#efefec',
-  water: '#aad3f2',
-  waterLabel: '#3f7cb5',
-  park: '#cdebd2',
-  wood: '#d3ecd5',
-  grass: '#d9efda',
   hospital: '#fbe4e4',
   school: '#eeede4',
-  sand: '#f6f0d8',
-  aeroway: '#e9e9e7',
   building: '#e6e4e1',
   buildingOutline: '#d9d6d2',
   road: '#ffffff',
@@ -35,71 +31,51 @@ const COLORS = {
   primaryCasing: '#f0cf75',
   motorway: '#f9cf6b',
   motorwayCasing: '#e7ad45',
-  rail: '#c9c9c9',
-  label: '#3c4043',
-  roadLabel: '#5f6368',
 } as const
 
 type Override = {
   paint?: Record<string, unknown>
   layout?: Record<string, unknown>
-  /** Replaces the layer's maxzoom (the layer is shown up to this zoom level) */
-  maxzoom?: number
 }
 
 /**
- * Changes to the layers of the liberty style, matched by layer ID.
- * Roads come in tunnel_ / road_ / bridge_ variants, hence the patterns.
+ * Changes to the layers of the bright style, matched by layer ID.
+ * Roads come in highway- / tunnel- / bridge- variants, hence the patterns.
  * Rules for IDs that the style no longer has simply don't apply (the map still works, just with the original look)
  */
 const OVERRIDES: [RegExp, Override][] = [
   [/^background$/, { paint: { 'background-color': COLORS.land } }],
-  [/^landuse_residential$/, { paint: { 'fill-color': COLORS.residential } }],
-  [/^park$/, { paint: { 'fill-color': COLORS.park, 'fill-outline-color': COLORS.park } }],
-  [/^park_outline$/, { layout: { visibility: 'none' } }],
-  [/^landcover_wood$/, { paint: { 'fill-color': COLORS.wood } }],
-  [/^landcover_grass$/, { paint: { 'fill-color': COLORS.grass } }],
-  [/^landuse_(pitch|track|cemetery)$/, { paint: { 'fill-color': COLORS.grass } }],
-  [/^landuse_hospital$/, { paint: { 'fill-color': COLORS.hospital } }],
-  [/^landuse_school$/, { paint: { 'fill-color': COLORS.school } }],
-  [/^landcover_sand$/, { paint: { 'fill-color': COLORS.sand } }],
-  [/^aeroway_fill$/, { paint: { 'fill-color': COLORS.aeroway } }],
-  [/^water$/, { paint: { 'fill-color': COLORS.water } }],
-  [/^waterway_(tunnel|river|other)$/, { paint: { 'line-color': COLORS.water } }],
-  [/^(water_name|waterway_line)_.*label$/, { paint: { 'text-color': COLORS.waterLabel } }],
+  [/^landuse-(residential|suburb|commercial|industrial|railway)$/, { paint: { 'fill-color': COLORS.residential } }],
+  [/^landuse-hospital$/, { paint: { 'fill-color': COLORS.hospital } }],
+  [/^landuse-school$/, { paint: { 'fill-color': COLORS.school } }],
 
-  // Roads: motorways orange-yellow, trunk/primary pale yellow, everything else white with a gray casing
-  [/_motorway(_link)?_casing$/, { paint: { 'line-color': COLORS.motorwayCasing } }],
-  [/_motorway(_link)?$/, { paint: { 'line-color': COLORS.motorway } }],
-  [/_trunk_primary_casing$/, { paint: { 'line-color': COLORS.primaryCasing } }],
-  [/_trunk_primary$/, { paint: { 'line-color': COLORS.primary } }],
-  [
-    /^(road|tunnel|bridge)_(link|secondary_tertiary|street|minor|service_track)_casing$/,
-    { paint: { 'line-color': COLORS.roadCasing } },
-  ],
-  [
-    /^(road|tunnel|bridge)_(link|secondary_tertiary|street|minor|service_track)$/,
-    { paint: { 'line-color': COLORS.road } },
-  ],
-  [/_(major|transit)_rail(_hatching)?$/, { paint: { 'line-color': COLORS.rail } }],
-
-  // Flat buildings (the 3D extrusion hides pins and streets when zoomed in).
-  // liberty hands over from the flat layer to the 3D one at zoom 14, so keep the flat one at every zoom
+  // Buildings: bright draws the walls (building) with the roof slightly offset on top (building-top), which fades in
+  // from zoom 13 to 16; the walls turn darker as the roof appears
   [
     /^building$/,
     {
-      paint: { 'fill-color': COLORS.building, 'fill-outline-color': COLORS.buildingOutline },
-      maxzoom: 24,
+      paint: {
+        'fill-color': ['interpolate', ['linear'], ['zoom'], 15.5, COLORS.building, 16, COLORS.buildingOutline],
+      },
     },
   ],
-  [/^building-3d$/, { layout: { visibility: 'none' } }],
+  [/^building-top$/, { paint: { 'fill-color': COLORS.building, 'fill-outline-color': COLORS.buildingOutline } }],
+
+  // Roads: motorways orange-yellow, trunk/primary pale yellow, everything else white with a gray casing
+  // (bright draws secondary and tertiary roads yellow too, which makes ordinary streets stand out)
+  [/-motorway(-link)?-casing$/, { paint: { 'line-color': COLORS.motorwayCasing } }],
+  [/-motorway(-link)?$/, { paint: { 'line-color': COLORS.motorway } }],
+  [/-(trunk|primary|trunk-primary)-casing$/, { paint: { 'line-color': COLORS.primaryCasing } }],
+  [/-(trunk|primary|trunk-primary)$/, { paint: { 'line-color': COLORS.primary } }],
+  [
+    /^(highway|tunnel|bridge)-(link|secondary-tertiary|minor|service-track)-casing$/,
+    { paint: { 'line-color': COLORS.roadCasing } },
+  ],
+  [/^(highway|tunnel|bridge)-(link|secondary-tertiary|minor|service-track)$/, { paint: { 'line-color': COLORS.road } }],
 
   // Hide the map's own shop/facility icons so they don't compete with the Hyakumeiten pins.
   // Station and transit icons stay, as they help to find a place
   [/^poi_r\d+$/, { layout: { visibility: 'none' } }],
-
-  [/^highway-name-/, { paint: { 'text-color': COLORS.roadLabel } }],
-  [/^label_/, { paint: { 'text-color': COLORS.label } }],
 ]
 
 /** Paint property prefixes per layer type, so that a rule never sets a property the layer can't have */
@@ -127,7 +103,6 @@ function applyOverrides(layer: LayerSpecification): LayerSpecification {
       ...result,
       ...(paint && { paint: { ...('paint' in result ? result.paint : {}), ...paint } }),
       ...(layout && { layout: { ...result.layout, ...layout } }),
-      ...(override.maxzoom != null && { maxzoom: override.maxzoom }),
     } as LayerSpecification
   }
   return result

@@ -85,7 +85,7 @@ There is no test framework yet. Before committing, always run `npm run format`, 
 - On wide screens, the map sits beside the left panel, not under it (`App.tsx`), so that the logo and attributions at the bottom left of the map (required by the Google Maps terms) are not hidden. The panel's list is built from the visible area the map reports (`getBounds`)
 - Overlays use `interleaved: false`. With `true`, the pins get hidden under the map when zoomed in
 - Google Maps: call `setOptions` (`@googlemaps/js-api-loader`) only once per page, because `StrictMode` runs the initialization twice in development
-- MapLibre: the map style loads OpenFreeMap's `liberty`, and `apps/maplibre/src/maplibreStyle.ts` adjusts the colors, the hidden layers, and the label language. Labels use the name in the page's language when there is one, from `mapLabels` in `packages/ui/src/i18n/locales.ts` (OpenStreetMap `name:<language>` tags). When adding a language, add its `mapLabels` too
+- MapLibre: the map style loads OpenFreeMap's `bright` (for its greens), and `apps/maplibre/src/maplibreStyle.ts` adjusts the colors, the hidden layers, and the label language. Labels use the name in the page's language when there is one, from `mapLabels` in `packages/ui/src/i18n/locales.ts` (OpenStreetMap `name:<language>` tags). When adding a language, add its `mapLabels` too
 - Don't add or fix a feature in only one map. Changes related to the map must work the same in both apps; check both in a real browser (`npm run dev:google-map` and `npm run dev:maplibre`)
 
 ### Search engines, link previews, and installing
