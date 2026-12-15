@@ -65,6 +65,7 @@ export function initialFilters(data: Dataset): Filters {
     years: new Set(data.years),
     latestOnly: true,
     newOnly: false,
+    everyList: false,
   }
 }
 
@@ -87,6 +88,27 @@ function isFirstSelection(shop: Shop, award: Award, genres: Genre[]): boolean {
 }
 
 /**
+ * Years with a list per category (Category.key), across all its genres, old genres included
+ * (e.g. bread: 2017-2019 from bread, then 2020, 2022, 2026 from the regional genres)
+ */
+function categoryYears(data: Dataset): Map<string, Set<number>> {
+  const map = new Map<string, Set<number>>()
+  for (const g of data.genres) {
+    const years = map.get(g.category) ?? new Set<number>()
+    for (const y of g.years) years.add(y)
+    map.set(g.category, years)
+  }
+  return map
+}
+
+/** Whether the shop was selected in every list of the award's category (in any of its regions) */
+function isEveryListSelection(shop: Shop, award: Award, genres: Genre[], years: Map<string, Set<number>>): boolean {
+  const category = genres[award[0]].category
+  const selected = new Set(shop.awards.filter(([gi]) => genres[gi].category === category).map(([, y]) => y))
+  return selected.size === years.get(category)?.size
+}
+
+/**
  * Normalizes text for search: full-width/half-width (NFKC), case, and whitespace are ignored,
  * and katakana is folded into hiragana so that "らーめん" matches "ラーメン".
  */
@@ -106,10 +128,14 @@ function searchText(s: Shop): string {
 /** Returns the shops matching the filters, including those without coordinates (the caller decides whether they can go on the map). */
 export function filterShops(data: Dataset, f: Filters): Shop[] {
   const q = normalize(f.query)
+  const years = categoryYears(data)
   return data.shops.filter((s) => {
     if (q && !normalize(searchText(s)).includes(q)) return false
     return s.awards.some(
-      (a) => awardMatches(a, data.genres, f) && (!(f.latestOnly && f.newOnly) || isFirstSelection(s, a, data.genres)),
+      (a) =>
+        awardMatches(a, data.genres, f) &&
+        (!(f.latestOnly && f.newOnly) || isFirstSelection(s, a, data.genres)) &&
+        (!f.everyList || isEveryListSelection(s, a, data.genres, years)),
     )
   })
 }

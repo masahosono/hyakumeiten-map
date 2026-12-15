@@ -14,6 +14,7 @@ import { allRegions, initialFilters } from './dataset'
  *   year    Years (comma-separated). Default: all
  *   latest  0 = turn off "最新の百名店のみ" (latest lists only). Default: on
  *   new     1 = turn on "初選出のみ" (first-time selections only). Only with "latest only" on. Default: off
+ *   every   1 = turn on "全回選出のみ" (selected in every list of the genre). Default: off
  *   shop    ID of the selected shop
  *   ll, z   Map center (lat,lng) and zoom (Google Maps zoom levels, also in the MapLibre app). Default: central Tokyo (Imperial Palace)
  */
@@ -74,6 +75,7 @@ export function readUrlState(search: string, data: Dataset): UrlState {
 
   if (params.get('latest') === '0') filters.latestOnly = false
   if (params.get('new') === '1' && filters.latestOnly) filters.newOnly = true
+  if (params.get('every') === '1') filters.everyList = true
 
   const shop = params.get('shop')
   const shopId = shop && data.shops.some((s) => s.id === shop) ? shop : null
@@ -119,6 +121,7 @@ export function writeUrlState(state: UrlState, data: Dataset, defaultView: MapVi
   if (!sameSet(f.years, data.years)) params.set('year', data.years.filter((y) => f.years.has(y)).join(','))
   if (!f.latestOnly) params.set('latest', '0')
   if (f.latestOnly && f.newOnly) params.set('new', '1')
+  if (f.everyList) params.set('every', '1')
   if (shopId) params.set('shop', shopId)
 
   if (view) {

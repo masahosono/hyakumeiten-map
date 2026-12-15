@@ -132,7 +132,7 @@ export default function FilterPanel({ data, filters, onChange, onReset, results,
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch })
   // The optional filters start folded, unless one is on when the page opens (e.g. from a shared URL), so that it is
   // clear why fewer shops are shown. The panel stays mounted, so this is decided once per page
-  const [optionalOpen] = useState(() => filters.latestOnly && filters.newOnly)
+  const [optionalOpen] = useState(() => (filters.latestOnly && filters.newOnly) || filters.everyList)
 
   return (
     <div className="max-h-[calc(100dvh-88px-env(safe-area-inset-top))] overflow-y-auto p-3">
@@ -282,6 +282,13 @@ export default function FilterPanel({ data, filters, onChange, onReset, results,
             onChange={(v) => set({ newOnly: v })}
             label={t.newOnly}
             hint={filters.latestOnly ? t.newOnlyHint : t.newOnlyRequiresLatest}
+          />
+          <Switch
+            compact
+            checked={filters.everyList}
+            onChange={(v) => set({ everyList: v })}
+            label={t.everyList}
+            hint={t.everyListHint}
           />
         </div>
       </details>

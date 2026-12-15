@@ -38,6 +38,8 @@ export const ko: Messages = {
   newOnlyHint: '최신 연도에 처음 선정된 가게만 표시',
   newOnlyRequiresLatest: "'최신 백명점만'이 켜져 있을 때 켤 수 있습니다",
   moreFilters: '기타 조건',
+  everyList: '매회 선정만',
+  everyListHint: '해당 장르의 백명점에 매회 선정된 가게만 표시',
   year: '연도',
   latestYearsShown: '각 장르의 최신 연도를 표시 중',
   genre: '장르',

@@ -14,7 +14,9 @@ A web app that shows restaurants selected for Tabelog's annual "[Hyakumeiten](ht
 - Filter by:
   - Genre (35 categories) and region (TOKYO, EAST, WEST, etc.)
   - Year, or "latest Hyakumeiten of each genre only". The latest year differs by genre (e.g. 2026 for ramen, 2022 for bars)
-  - "More filters" (folded at the bottom of the filters): first-time selections only (with "latest Hyakumeiten only" on), meaning restaurants in each genre's latest list selected for the first time in the genre (a selection in another region of the same genre is not a first). In genres with a single list, such as bars, every restaurant is a first-time selection
+  - "More filters" (folded at the bottom of the filters)
+    - First-time selections only (with "latest Hyakumeiten only" on): restaurants in each genre's latest list selected for the first time in the genre (a selection in another region of the same genre is not a first). In genres with a single list, such as bars, every restaurant is a first-time selection
+    - Selected every time only: restaurants selected in every list of the genre, counting the old genres from before the regional split (e.g. all ten ramen TOKYO lists). In genres with a single list, every restaurant matches
   - Search by restaurant name, address, or station
 - On wide screens, a panel on the left lists the Hyakumeiten in the part of the map that is shown, nearest to its center first (matching the filters and the search). Choosing one in the list or on the map shows its details in the panel. The panel can be folded away. On narrow screens, choosing a pin shows the details at the bottom of the screen
 - Select a pin to see the restaurant's details
@@ -131,6 +133,7 @@ Only values that differ from the initial state are added to the URL. If nothing 
 | `year`    | Years                                                                                            | `year=2024,2025`               |
 | `latest`  | `0` turns off "latest Hyakumeiten only"                                                          | `latest=0`                     |
 | `new`     | `1` turns on "first-time selections only" (only with "latest Hyakumeiten only" on)               | `new=1`                        |
+| `every`   | `1` turns on "selected every time only"                                                          | `every=1`                      |
 | `shop`    | Selected restaurant (Tabelog restaurant ID)                                                      | `shop=13111737`                |
 | `ll`, `z` | Map center (latitude,longitude) and zoom (Google Maps zoom levels, also in the MapLibre version) | `ll=35.6812,139.7671&z=14`     |
 
