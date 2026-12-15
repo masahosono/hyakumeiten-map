@@ -54,7 +54,7 @@ export const en: Messages = {
   area: 'Area',
   notOnMap: 'Not shown on the map because its address is not public on Tabelog.',
   viewOnTabelog: 'View on Tabelog',
-  openInGoogleMaps: 'Open in Google Maps',
+  openInGoogleMaps: 'Open in Google\u00a0Maps',
   sidebarHide: 'Collapse the panel',
   sidebarShow: 'Expand the panel',
   backToList: 'Back to the list',

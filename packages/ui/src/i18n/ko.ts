@@ -54,7 +54,7 @@ export const ko: Messages = {
   area: '지역',
   notOnMap: '타베로그에 주소가 공개되지 않아 지도에는 표시하지 않습니다.',
   viewOnTabelog: '타베로그에서 보기',
-  openInGoogleMaps: 'Google 지도에서 열기',
+  openInGoogleMaps: 'Google\u00a0지도에서 열기',
   sidebarHide: '패널 접기',
   sidebarShow: '패널 펼치기',
   backToList: '목록으로 돌아가기',

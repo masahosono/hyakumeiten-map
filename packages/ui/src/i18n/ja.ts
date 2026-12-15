@@ -52,7 +52,7 @@ export const ja: Messages = {
   area: 'エリア',
   notOnMap: '食べログで住所が公開されていないため、地図上には表示していません。',
   viewOnTabelog: '食べログで見る',
-  openInGoogleMaps: 'Google マップで開く',
+  openInGoogleMaps: 'Google\u00a0マップで開く',
   sidebarHide: 'パネルをたたむ',
   sidebarShow: 'パネルを開く',
   backToList: '一覧に戻る',
