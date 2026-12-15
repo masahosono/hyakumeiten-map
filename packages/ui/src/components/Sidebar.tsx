@@ -34,7 +34,7 @@ export default function Sidebar({ model }: { model: AppModel }) {
     <aside
       aria-label={t.title}
       data-open={sidebarOpen}
-      className="absolute inset-y-0 left-0 z-10 flex w-[400px] flex-col bg-white shadow-float transition-[translate] duration-200 ease-out data-[open=false]:-translate-x-full"
+      className="absolute inset-y-0 left-0 z-10 flex w-[400px] flex-col bg-white pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] shadow-float transition-[translate] duration-200 ease-out data-[open=false]:-translate-x-full"
     >
       {/* Tab on the right edge that folds and unfolds the panel. Stays in view when the panel is folded */}
       <button
@@ -43,7 +43,7 @@ export default function Sidebar({ model }: { model: AppModel }) {
         aria-expanded={sidebarOpen}
         aria-label={sidebarOpen ? t.sidebarHide : t.sidebarShow}
         title={sidebarOpen ? t.sidebarHide : t.sidebarShow}
-        className="absolute top-3 left-full flex h-12 w-6 items-center justify-center rounded-r-lg border-l border-line bg-white text-meta shadow-float hover:text-ink"
+        className="absolute top-[calc(env(safe-area-inset-top)+12px)] left-full flex h-12 w-6 items-center justify-center rounded-r-lg border-l border-line bg-white text-meta shadow-float hover:text-ink"
       >
         <svg
           width="14"

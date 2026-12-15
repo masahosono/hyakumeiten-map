@@ -120,7 +120,7 @@ export default function FilterPanel({ data, filters, onChange, onReset, results,
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch })
 
   return (
-    <div className="max-h-[calc(100dvh-88px)] overflow-y-auto p-3">
+    <div className="max-h-[calc(100dvh-88px-env(safe-area-inset-top))] overflow-y-auto p-3">
       <input
         type="search"
         value={filters.query}
