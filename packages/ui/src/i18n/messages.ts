@@ -44,6 +44,10 @@ export type Messages = {
   moreResults: (n: number) => string
   latestOnly: string
   latestOnlyHint: string
+  newOnly: string
+  newOnlyHint: string
+  newOnlyRequiresLatest: string
+  moreFilters: string
   year: string
   latestYearsShown: string
   genre: string

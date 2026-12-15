@@ -64,6 +64,7 @@ export function initialFilters(data: Dataset): Filters {
     regions: new Set(allRegions(data)),
     years: new Set(data.years),
     latestOnly: true,
+    newOnly: false,
   }
 }
 
@@ -73,6 +74,16 @@ function awardMatches(award: Award, genres: Genre[], f: Filters): boolean {
   if (!f.categories.has(g.category) || !f.regions.has(g.region)) return false
   if (f.latestOnly) return g.current && year === g.latestYear
   return f.years.has(year)
+}
+
+/**
+ * Whether an award is the shop's first selection in its category, across regions and old genres
+ * (e.g. bread 2018 and then bread_tokyo 2020 is not a first). Every shop in a category's first list counts as new
+ */
+function isFirstSelection(shop: Shop, award: Award, genres: Genre[]): boolean {
+  const [gi, year] = award
+  const category = genres[gi].category
+  return shop.awards.every(([gj, y]) => genres[gj].category !== category || y >= year)
 }
 
 /**
@@ -97,7 +108,9 @@ export function filterShops(data: Dataset, f: Filters): Shop[] {
   const q = normalize(f.query)
   return data.shops.filter((s) => {
     if (q && !normalize(searchText(s)).includes(q)) return false
-    return s.awards.some((a) => awardMatches(a, data.genres, f))
+    return s.awards.some(
+      (a) => awardMatches(a, data.genres, f) && (!(f.latestOnly && f.newOnly) || isFirstSelection(s, a, data.genres)),
+    )
   })
 }
 
