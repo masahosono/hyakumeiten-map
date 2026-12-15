@@ -1,5 +1,5 @@
 import type { Dataset, Filters, Shop } from '@hyakumeiten-map/data/types'
-import { Fragment, type ReactNode, useMemo } from 'react'
+import { Fragment, type ReactNode, useMemo, useState } from 'react'
 import { groupCategories } from '../categoryGroups'
 import { allRegions, shopName } from '../dataset'
 import { categoryLabel, regionLabel, t } from '../i18n'
@@ -86,16 +86,27 @@ function Switch({
   onChange,
   label,
   hint,
+  disabled,
+  compact,
 }: {
   checked: boolean
   onChange: (v: boolean) => void
   label: string
   hint: string
+  disabled?: boolean
+  /** Smaller, for the optional filters */
+  compact?: boolean
 }) {
   return (
-    <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl bg-chip px-3 py-2">
+    <label
+      className={[
+        'flex items-center justify-between gap-3 rounded-xl bg-chip',
+        compact ? 'px-3 py-1.5' : 'px-3 py-2',
+        disabled ? 'cursor-not-allowed opacity-50' : 'cursor-pointer',
+      ].join(' ')}
+    >
       <span className="min-w-0">
-        <span className="block text-[12.5px] font-bold text-ink">{label}</span>
+        <span className={`block font-bold text-ink ${compact ? 'text-[12px]' : 'text-[12.5px]'}`}>{label}</span>
         <span className="block text-[11px] text-meta">{hint}</span>
       </span>
       <input
@@ -103,6 +114,7 @@ function Switch({
         role="switch"
         aria-checked={checked}
         checked={checked}
+        disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
         className="peer sr-only"
       />
@@ -118,6 +130,9 @@ export default function FilterPanel({ data, filters, onChange, onReset, results,
   const regions = allRegions(data)
   const categoryGroups = useMemo(() => groupCategories(data.categories), [data.categories])
   const set = (patch: Partial<Filters>) => onChange({ ...filters, ...patch })
+  // The optional filters start folded, unless one is on when the page opens (e.g. from a shared URL), so that it is
+  // clear why fewer shops are shown. The panel stays mounted, so this is decided once per page
+  const [optionalOpen] = useState(() => filters.latestOnly && filters.newOnly)
 
   return (
     <div className="max-h-[calc(100dvh-88px-env(safe-area-inset-top))] overflow-y-auto p-3">
@@ -154,7 +169,7 @@ export default function FilterPanel({ data, filters, onChange, onReset, results,
       <div className="mt-3 space-y-2">
         <Switch
           checked={filters.latestOnly}
-          onChange={(v) => set({ latestOnly: v })}
+          onChange={(v) => set({ latestOnly: v, newOnly: v && filters.newOnly })}
           label={t.latestOnly}
           hint={t.latestOnlyHint}
         />
@@ -243,6 +258,33 @@ export default function FilterPanel({ data, filters, onChange, onReset, results,
           </Chip>
         ))}
       </Section>
+
+      {/* Filters most people don't need, folded at the bottom. Add new optional filters here.
+        Shown as a text link with a caret on the left that turns down when open (a disclosure), not as a bordered box
+        with a caret on the right, which would look like a select menu */}
+      <details open={optionalOpen} className="group mt-4">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-[11px] font-extrabold text-meta hover:text-ink [&::-webkit-details-marker]:hidden">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            className="h-3.5 w-3.5 fill-none stroke-current stroke-[2.5] transition-transform group-open:rotate-90"
+          >
+            <polyline points="9 6 15 12 9 18" />
+          </svg>
+          {t.moreFilters}
+        </summary>
+        <div className="mt-2 space-y-2">
+          {/* Narrows the latest lists further, so it can be turned on only with "latest only" on */}
+          <Switch
+            compact
+            checked={filters.latestOnly && filters.newOnly}
+            disabled={!filters.latestOnly}
+            onChange={(v) => set({ newOnly: v })}
+            label={t.newOnly}
+            hint={filters.latestOnly ? t.newOnlyHint : t.newOnlyRequiresLatest}
+          />
+        </div>
+      </details>
 
       <div className="mt-4 text-right">
         <button type="button" onClick={onReset} className="text-[12px] font-bold text-primary hover:text-primary-hover">

@@ -64,6 +64,7 @@ export function initialFilters(data: Dataset): Filters {
     regions: new Set(allRegions(data)),
     years: new Set(data.years),
     latestOnly: true,
+    newOnly: false,
   }
 }
 
@@ -73,6 +74,30 @@ function awardMatches(award: Award, genres: Genre[], f: Filters): boolean {
   if (!f.categories.has(g.category) || !f.regions.has(g.region)) return false
   if (f.latestOnly) return g.current && year === g.latestYear
   return f.years.has(year)
+}
+
+/**
+ * First year per category (Category.key) across all its genres, old genres included
+ * (e.g. bread 2017 for bread_tokyo, whose own lists start in 2020)
+ */
+function categoryFirstYears(data: Dataset): Map<string, number> {
+  const map = new Map<string, number>()
+  for (const g of data.genres) {
+    const first = Math.min(...g.years)
+    map.set(g.category, Math.min(map.get(g.category) ?? first, first))
+  }
+  return map
+}
+
+/**
+ * Whether an award is the shop's first selection in its category. Awards in the category's first year don't count
+ * (everyone in the first list is new, and categories with a single list would match entirely)
+ */
+function isFirstSelection(shop: Shop, award: Award, genres: Genre[], firstYears: Map<string, number>): boolean {
+  const [gi, year] = award
+  const category = genres[gi].category
+  if (year === firstYears.get(category)) return false
+  return shop.awards.every(([gj, y]) => genres[gj].category !== category || y >= year)
 }
 
 /**
@@ -95,9 +120,14 @@ function searchText(s: Shop): string {
 /** Returns the shops matching the filters, including those without coordinates (the caller decides whether they can go on the map). */
 export function filterShops(data: Dataset, f: Filters): Shop[] {
   const q = normalize(f.query)
+  const firstYears = categoryFirstYears(data)
   return data.shops.filter((s) => {
     if (q && !normalize(searchText(s)).includes(q)) return false
-    return s.awards.some((a) => awardMatches(a, data.genres, f))
+    return s.awards.some(
+      (a) =>
+        awardMatches(a, data.genres, f) &&
+        (!(f.latestOnly && f.newOnly) || isFirstSelection(s, a, data.genres, firstYears)),
+    )
   })
 }
 
