@@ -81,7 +81,7 @@ export type Filters = {
   latestOnly: boolean
   /**
    * true: only awards that are the shop's first in the category (e.g. its first ramen award in any region).
-   * Awards in the category's first year are left out, since every shop in that list is new.
+   * Every shop in a category's first list counts (e.g. all of a category with a single list).
    * Only used with latestOnly (narrows the latest lists); ignored otherwise
    */
   newOnly: boolean
