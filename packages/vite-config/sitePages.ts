@@ -76,6 +76,9 @@ export function sitePagesPlugin(): Plugin {
     const tags = [
       `<meta name="description" content="${escapeHtml(description)}" />`,
       `<meta name="theme-color" content="${THEME_COLOR}" />`,
+      // In the app installed on iOS, the map extends under a translucent status bar (with viewport-fit=cover in
+      // index.html); the screen keeps its controls out of it with the safe area insets
+      `<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />`,
       `<link rel="manifest" href="${pagePath(l)}manifest.webmanifest" />`,
       `<link rel="apple-touch-icon" href="${base}apple-touch-icon.png" />`,
       `<meta property="og:type" content="website" />`,

@@ -46,6 +46,19 @@ body,
   margin: 0;
 }
 
+/*
+ * In the installed app on iOS, the page extends under the translucent status bar (viewport-fit=cover), but 100%
+ * (and dvh) stay short by about the height of the status bar, leaving a blank strip at the bottom. 100vh is the full
+ * screen there. Only in the installed app: in the browser, 100vh is taller than the area left by its toolbars
+ */
+@media (display-mode: standalone) {
+  html,
+  body,
+  #root {
+    height: 100vh;
+  }
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-text);

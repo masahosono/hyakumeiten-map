@@ -142,7 +142,7 @@ export default function ShopPanel({ data, shop, open, onClose, onClosed }: Props
         const last = sheetSlides ? 'transform' : 'opacity'
         if (!open && e.target === e.currentTarget && e.propertyName === last) onClosed()
       }}
-      className="pointer-events-auto absolute inset-x-3 bottom-3 z-10 flex max-h-[60dvh] flex-col overflow-hidden rounded-2xl bg-white shadow-float transition-opacity duration-200 ease-out data-[open=false]:pointer-events-none data-[open=false]:opacity-0 motion-safe:animate-sheet-in motion-reduce:animate-fade-in"
+      className="pointer-events-auto absolute inset-x-[max(12px,env(safe-area-inset-left),env(safe-area-inset-right))] bottom-[max(12px,env(safe-area-inset-bottom))] z-10 flex max-h-[60dvh] flex-col overflow-hidden rounded-2xl bg-white shadow-float transition-opacity duration-200 ease-out data-[open=false]:pointer-events-none data-[open=false]:opacity-0 motion-safe:animate-sheet-in motion-reduce:animate-fade-in"
     >
       <div className="flex touch-none justify-center py-2" {...dragHandlers} aria-hidden="true">
         <div className="h-1 w-10 rounded-full bg-line" />

@@ -105,6 +105,15 @@ function MapScreen({ createBaseMap, myLocationButtonBottom, data }: Props & { da
       </div>
 
       {/*
+       * The map extends under the status bar of the installed app (iOS shows it translucent, with white text).
+       * A light shade behind it keeps the text readable on the light map. No height where there is no status bar
+       */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-[env(safe-area-inset-top)] bg-linear-to-b from-black/35 to-black/0"
+      />
+
+      {/*
        * A click or tap outside the filter panel closes it, as for a popup (the click only closes it).
        * Dims the map on narrow screens, where the panel covers most of it; clear on wide screens.
        * Covers the sidebar too (which is below it). Sits below the filter panel (same z-index, earlier in the DOM).
@@ -126,7 +135,7 @@ function MapScreen({ createBaseMap, myLocationButtonBottom, data }: Props & { da
        */}
       <div
         data-beside-sidebar={!isNarrow && sidebarOpen}
-        className="pointer-events-none absolute inset-x-0 top-3 z-20 flex flex-col items-center gap-2 px-3 data-[beside-sidebar=true]:left-[400px]"
+        className="pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+12px)] z-20 flex flex-col items-center gap-2 px-3 data-[beside-sidebar=true]:left-[400px]"
       >
         <button
           type="button"
@@ -212,7 +221,7 @@ function MapScreen({ createBaseMap, myLocationButtonBottom, data }: Props & { da
       {/* About this map and the language menu (top right; below the filter button on mobile) */}
       <div
         data-hidden={panelOpen}
-        className="absolute top-3 right-3 z-20 flex flex-col items-end gap-2 max-md:top-16 max-md:data-[hidden=true]:hidden"
+        className="absolute top-[calc(env(safe-area-inset-top)+12px)] right-[calc(env(safe-area-inset-right)+12px)] z-20 flex flex-col items-end gap-2 max-md:top-[calc(env(safe-area-inset-top)+64px)] max-md:data-[hidden=true]:hidden"
       >
         <button
           type="button"
