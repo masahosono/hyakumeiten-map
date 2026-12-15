@@ -35,6 +35,8 @@ export const zhHans: Messages = {
   newOnlyHint: '只显示最新年度首次入选的餐厅',
   newOnlyRequiresLatest: '开启“仅显示最新百名店”后可启用',
   moreFilters: '更多条件',
+  everyList: '仅历届入选',
+  everyListHint: '只显示历届百名店均入选的餐厅',
   year: '年度',
   latestYearsShown: '正在显示各类别的最新年度',
   genre: '类别',

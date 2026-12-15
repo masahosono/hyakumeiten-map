@@ -48,6 +48,8 @@ export type Messages = {
   newOnlyHint: string
   newOnlyRequiresLatest: string
   moreFilters: string
+  everyList: string
+  everyListHint: string
   year: string
   latestYearsShown: string
   genre: string

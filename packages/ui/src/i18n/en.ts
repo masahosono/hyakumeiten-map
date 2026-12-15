@@ -38,6 +38,8 @@ export const en: Messages = {
   newOnlyHint: 'Only restaurants first selected in the latest year',
   newOnlyRequiresLatest: 'Can be turned on when "Latest Hyakumeiten only" is on',
   moreFilters: 'More filters',
+  everyList: 'Selected every time only',
+  everyListHint: 'Only restaurants selected in every list of the genre',
   year: 'Year',
   latestYearsShown: "Showing each genre's latest year",
   genre: 'Genre',

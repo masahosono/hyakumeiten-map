@@ -85,4 +85,9 @@ export type Filters = {
    * Only used with latestOnly (narrows the latest lists); ignored otherwise
    */
   newOnly: boolean
+  /**
+   * true: only awards in a category in whose every list the shop was selected, across regions and old genres
+   * (e.g. ramen TOKYO in all ten years). Every shop of a category with a single list counts
+   */
+  everyList: boolean
 }

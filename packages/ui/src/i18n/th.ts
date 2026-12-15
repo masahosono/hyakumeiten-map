@@ -37,6 +37,8 @@ export const th: Messages = {
   newOnlyHint: 'แสดงเฉพาะร้านที่ได้รับเลือกครั้งแรกในปีล่าสุด',
   newOnlyRequiresLatest: 'เปิดใช้ได้เมื่อเปิด “เฉพาะ Hyakumeiten ล่าสุด” อยู่',
   moreFilters: 'ตัวกรองเพิ่มเติม',
+  everyList: 'เฉพาะร้านที่ได้รับเลือกทุกครั้ง',
+  everyListHint: 'แสดงเฉพาะร้านที่ได้รับเลือกทุกครั้งในประเภทนั้น',
   year: 'ปี',
   latestYearsShown: 'แสดงปีล่าสุดของแต่ละประเภท',
   genre: 'ประเภท',
