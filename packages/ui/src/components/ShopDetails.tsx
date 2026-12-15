@@ -1,6 +1,6 @@
 import type { Dataset, Shop } from '@hyakumeiten-map/data/types'
 import type { ReactNode } from 'react'
-import { categoryLatestYears, genreLabel, googleMapsUrl, shopCuisine, translatedShopName } from '../dataset'
+import { awardUrl, categoryLatestYears, genreLabel, googleMapsUrl, shopCuisine, translatedShopName } from '../dataset'
 import { categoryLabel, t, tabelogUrl } from '../i18n'
 
 /*
@@ -82,21 +82,25 @@ export function ShopInfo({ data, shop }: { data: Dataset; shop: Shop }) {
                 <div className="mt-0.5 flex flex-wrap gap-1">
                   {years.map((y) => {
                     // Make selections in the category's latest year distinguishable by color (filled).
-                    // No text is shown; a description for screen readers and on hover covers it instead
+                    // No text is shown; a description for screen readers and on hover covers it instead.
+                    // Each year links to that year's Hyakumeiten list on Tabelog
                     const latest = genre.current && y === genre.latestYear
                     return (
-                      <span
+                      <a
                         key={y}
+                        href={awardUrl(data, genre, y)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         title={latest ? t.latestYearOfGenre : undefined}
                         className={
                           latest
-                            ? 'rounded bg-primary px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-white'
-                            : 'rounded bg-chip px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-text'
+                            ? 'rounded bg-primary px-1.5 py-0.5 text-[11px] font-extrabold tabular-nums text-white hover:bg-primary-hover'
+                            : 'rounded bg-chip px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-text hover:bg-line'
                         }
                       >
                         {y}
                         {latest && <span className="sr-only"> ({t.latestYearOfGenre})</span>}
-                      </span>
+                      </a>
                     )
                   })}
                 </div>

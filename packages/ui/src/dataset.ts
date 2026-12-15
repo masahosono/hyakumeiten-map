@@ -120,6 +120,14 @@ export function genreLabel(data: Dataset, g: Genre): string {
 }
 
 /**
+ * Tabelog's Hyakumeiten page of a genre and year (e.g. .../hyakumeiten/ramen_tokyo/2025).
+ * The award site has no pages in other languages, so this is the Japanese page in every language
+ */
+export function awardUrl(data: Dataset, g: Genre, year: number): string {
+  return `${data.source}/${g.key}/${year}`
+}
+
+/**
  * The category a shop is shown as (its pin's emoji): that of its most recent award.
  * awards is newest first, so shops in several categories use the latest one
  */

@@ -17,7 +17,7 @@ A web app that shows restaurants selected for Tabelog's annual "[Hyakumeiten](ht
   - Search by restaurant name, address, or station
 - On wide screens, a panel on the left lists the Hyakumeiten in the part of the map that is shown, nearest to its center first (matching the filters and the search). Choosing one in the list or on the map shows its details in the panel. The panel can be folded away. On narrow screens, choosing a pin shows the details at the bottom of the screen
 - Select a pin to see the restaurant's details
-  - Shown: Hyakumeiten selection history (selections in the genre's latest year are highlighted; if the restaurant was not selected in the latest year, that is noted too), address, area, and cuisine
+  - Shown: Hyakumeiten selection history (selections in the genre's latest year are highlighted; if the restaurant was not selected in the latest year, that is noted too; each year links to that year's Hyakumeiten page on Tabelog), address, area, and cuisine
   - Information that changes over time — business status, opening hours, ratings, budget, phone number — is not shown. Check Tabelog via the link for up-to-date information
   - Links to Tabelog and Google Maps
 - Shows your current location as a blue dot, with a button to jump to it (uses the browser's Geolocation API, so it adds no map API charges)
