@@ -51,9 +51,25 @@ function loadDatasetOnce(): Promise<LoadResult> {
  */
 export default function App(props: Props) {
   return (
-    <Suspense fallback={null}>
-      <LoadedApp {...props} />
-    </Suspense>
+    <>
+      <PageHeading />
+      <Suspense fallback={null}>
+        <LoadedApp {...props} />
+      </Suspense>
+    </>
+  )
+}
+
+/**
+ * The page's heading and description, visually hidden: for screen readers, and for search engines, as the map has
+ * almost no text. The built HTML has the same before the app starts (pageHeading in packages/vite-config/sitePages.ts)
+ */
+function PageHeading() {
+  return (
+    <div className="sr-only">
+      <h1>{t.title}</h1>
+      <p>{t.description}</p>
+    </div>
   )
 }
 
