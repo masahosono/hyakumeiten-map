@@ -46,6 +46,10 @@ function dir(l: SiteLocale): string {
   return l.path ? `${l.path}/` : ''
 }
 
+/** Hides an element from view but not from screen readers and search engines (the same as Tailwind's sr-only) */
+const VISUALLY_HIDDEN =
+  'position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0'
+
 /**
  * The pages of the site, one per language, with what search engines, link previews and browsers read from them:
  * - <path>/index.html: a copy of index.html with the language's lang attribute, title, description, Open Graph
@@ -127,7 +131,20 @@ export function sitePagesPlugin(): Plugin {
   function page(html: string, l: SiteLocale, locales: readonly SiteLocale[]): string {
     let out = replaceOnce(html, /<html lang="[^"]*">/, `<html lang="${l.html}">`)
     out = replaceOnce(out, /<title>[^<]*<\/title>/, `<title>${escapeHtml(l.messages.title)}</title>`)
+    out = replaceOnce(out, /<div id="root"><\/div>/, `<div id="root">${pageHeading(l)}</div>`)
     return replaceOnce(out, /\s*<\/head>/, `\n${headTags(l, locales)}  </head>`)
+  }
+
+  /**
+   * The page's heading and description in the HTML itself, so that search engines can read what the page is before
+   * (or without) running the app: the map has almost no text. Visually hidden, as is the same heading the app renders
+   * (PageHeading in packages/ui/src/App.tsx), which replaces this one when it starts.
+   * Hidden with an inline style (what Tailwind's sr-only does), not the class: the dev server adds the CSS only once
+   * the app's script runs, and until then the text would flash on screen
+   */
+  function pageHeading(l: SiteLocale): string {
+    const { title, description } = l.messages
+    return `<div style="${VISUALLY_HIDDEN}"><h1>${escapeHtml(title)}</h1><p>${escapeHtml(description)}</p></div>`
   }
 
   /** index.html for URLs that don't exist: the app shows that the page doesn't exist (see pageExists in i18n) */

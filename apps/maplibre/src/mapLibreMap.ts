@@ -16,7 +16,7 @@ const fromMapLibreZoom = (zoom: number) => zoom + 1
  * The shop pins are drawn by deck.gl on top of it; DOM markers (maplibregl.Marker) are too slow for 10,000 shops
  */
 export const createMapLibreMap: CreateBaseMap = async ({ container, initialView, onClick, onViewChange, onError }) => {
-  let loaded = false
+  let styleLoaded = false
 
   const map = new maplibregl.Map({
     container,
@@ -63,14 +63,15 @@ export const createMapLibreMap: CreateBaseMap = async ({ container, initialView,
     const c = map.getCenter()
     onViewChange({ lat: c.lat, lng: c.lng, zoom: fromMapLibreZoom(map.getZoom()) })
   })
-  map.once('load', () => {
-    loaded = true
+  map.once('style.load', () => {
+    styleLoaded = true
   })
   map.on('error', (e) => {
     console.error('Map error:', e.error)
-    // Only a failure before the first load (e.g. the style can't be fetched) leaves the map unusable;
-    // later errors are usually a single missing tile
-    if (!loaded) onError(t.mapLoadFailed)
+    // Only a failure to load the style itself leaves the map unusable. Sprites, fonts, and tiles load after it,
+    // and a failure there (a missing tile, or a crawler that skips them because OpenFreeMap's robots.txt
+    // disallows them) still leaves a working map, so it shows no message
+    if (!styleLoaded) onError(t.mapLoadFailed)
   })
 
   return {
