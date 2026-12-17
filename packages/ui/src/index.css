@@ -59,6 +59,16 @@ body,
   }
 }
 
+/*
+ * Keep pinches and double taps from zooming the page itself (on the panels, the filter button, and so on), which
+ * would leave the layout zoomed and cut off. Only panning is allowed, so panels still scroll. The maps set
+ * `touch-action: none` on their own containers and handle pinches themselves, so the map still zooms.
+ * The touch actions an element allows are limited by those of its ancestors, so this applies to the whole page
+ */
+html {
+  touch-action: pan-x pan-y;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-text);
