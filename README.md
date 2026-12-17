@@ -4,6 +4,8 @@ English | [日本語](README_ja.md)
 
 A web app that shows restaurants selected for Tabelog's annual "[Hyakumeiten](https://award.tabelog.com/hyakumeiten)" (Top 100 Restaurants) awards on a map. You can filter by genre, region, and year, and view the details of each restaurant.
 
+![The map with the details of a ramen restaurant in the left panel and emoji pins of Hyakumeiten across central Tokyo](docs/screenshot-en.webp)
+
 > [!NOTE]
 > This is an unofficial project. It is not affiliated with Tabelog (Kakaku.com, Inc.).
 
@@ -203,6 +205,7 @@ Information that changes over time (business status, opening hours, closing days
 ├── .github/                    CI, issue and pull request templates, release notes
 ├── AGENTS.md                   Design rules and instructions for coding agents
 ├── CONTRIBUTING.md             How to contribute
+├── docs/                       Screenshots shown in the READMEs
 ├── LICENSE                     MIT License (source code only; not the data)
 ├── package.json                npm workspaces and the commands above
 ├── packages/
