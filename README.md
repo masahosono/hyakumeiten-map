@@ -4,7 +4,7 @@ English | [日本語](README_ja.md)
 
 A web app that shows restaurants selected for Tabelog's annual "[Hyakumeiten](https://award.tabelog.com/hyakumeiten)" (Top 100 Restaurants) awards on a map. You can filter by genre, region, and year, and view the details of each restaurant.
 
-![The map with the details of a ramen restaurant in the left panel and emoji pins of Hyakumeiten across central Tokyo](docs/screenshot-en.webp)
+![The map with emoji pins of Hyakumeiten across central Tokyo, and the list of the restaurants in view in the left panel](docs/screenshot-en.webp)
 
 > [!NOTE]
 > This is an unofficial project. It is not affiliated with Tabelog (Kakaku.com, Inc.).
