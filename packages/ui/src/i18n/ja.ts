@@ -36,7 +36,7 @@ export const ja: Messages = {
   newOnlyHint: '最新年度に初めて選ばれた店だけを表示',
   newOnlyRequiresLatest: '「最新の百名店のみ」がオンのとき有効にできます',
   moreFilters: 'その他の条件',
-  everyList: '全回選出のみ',
+  everyList: '全年度選出のみ',
   everyListHint: 'そのジャンルの百名店に毎回選ばれている店だけを表示',
   year: '年度',
   latestYearsShown: '各ジャンルの最新年度を表示中',

@@ -14,7 +14,7 @@ import { allRegions, initialFilters } from './dataset'
  *   year    Years (comma-separated). Default: all
  *   latest  0 = turn off "最新の百名店のみ" (latest lists only). Default: on
  *   new     1 = turn on "初選出のみ" (first-time selections only). Only with "latest only" on. Default: off
- *   every   1 = turn on "全回選出のみ" (selected in every list of the genre). Default: off
+ *   every   1 = turn on "全年度選出のみ" (selected in every list of the genre). Default: off
  *   shop    ID of the selected shop
  *   ll, z   Map center (lat,lng) and zoom (Google Maps zoom levels, also in the MapLibre app). Default: central Tokyo (Imperial Palace)
  */
