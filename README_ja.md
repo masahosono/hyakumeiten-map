@@ -4,6 +4,8 @@
 
 食べログが毎年発表している「[百名店](https://award.tabelog.com/hyakumeiten)」に選ばれた店を、地図上に表示する Web アプリです。ジャンル・地域・年度で絞り込み、店の詳細を確認できます。
 
+![PC では東京都心の百名店の絵文字ピンと、左のパネルに見えている範囲の店の一覧。スマホでは画面の下にラーメン店の詳細](docs/screenshot-ja.webp)
+
 > [!NOTE]
 > 非公式のプロジェクトです。食べログ（株式会社カカクコム）とは関係ありません。
 
@@ -203,6 +205,7 @@ API キーは、ビルドしたファイルに埋め込まれます。Maps JavaS
 ├── .github/                    CI、Issue と Pull Request のテンプレート、リリースノートの分類
 ├── AGENTS.md                   設計上の決まりと、コーディングエージェント向けの指示（英語）
 ├── CONTRIBUTING.md             貢献の方法（英語）
+├── docs/                       README に載せるスクリーンショット
 ├── LICENSE                     MIT ライセンス（ソースコードだけ。データは対象外）
 ├── package.json                npm workspaces と、上のコマンド
 ├── packages/
